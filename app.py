@@ -221,12 +221,28 @@ def create_plan():
 <h2>Escalation Path</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;"><div class="form-group" style="margin:0;"><label>Primary Email</label><input name="primary_email" type="email" required></div><div class="form-group" style="margin:0;"><label>Secondary Email</label><input name="secondary_email" type="email"><span class="muted">Used after 7 days of no response.</span></div></div>
 <div class="form-group"><label>Inactivity Threshold (Days)</label><input name="inactivity_days" type="number" value="180" required min="1"></div>
-<h2>Target Assets</h2>
-<div id="accounts"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-bottom:1rem;"><select name="platform[]"><option>WhatsApp</option><option>Discord</option><option>X</option><option>Threads</option><option>Instagram</option><option>Pinterest</option><option>LinkedIn</option></select><select name="action[]"><option>Delete</option><option>Transfer</option><option>Archive</option></select><input name="filter[]" placeholder="Filter"></div></div>
-<button type="button" onclick="addRow()" class="btn" style="margin-bottom:1.5rem;">[ + ADD TARGET ]</button><br>
-<button type="submit" class="btn-green" style="width:100%;padding:1rem;">[ SAVE ]</button>
+<h2>Target Assets & Directives</h2>
+<div id="accounts"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-bottom:1rem;">
+<select name="platform[]"><option>WhatsApp</option><option>Discord</option><option>X (Twitter)</option><option>Threads</option><option>Instagram</option><option>Pinterest</option><option>LinkedIn</option></select>
+<select name="action[]">
+<option>Permanently Delete Account & Wipe Data</option>
+<option>Transfer Ownership & Full Access to Contact</option>
+<option>Memorialize Profile & Lock Data</option>
+<option>Export Archive to Encrypted Vault</option>
+<option>Do Nothing (Retain as Is)</option>
+</select>
+<input name="filter[]" placeholder="Specific Filter (e.g., Family Album)"></div></div>
+<button type="button" onclick="addRow()" class="btn" style="margin-bottom:1.5rem;">[ + ADD TARGET ASSET ]</button><br>
+<button type="submit" class="btn-green" style="width:100%;padding:1rem;">[ ENCRYPT & COMMIT DIRECTIVE ]</button>
 </form></div>
-<script>function addRow(){const d=document.getElementById('accounts'),r=document.createElement('div');r.style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-top:0.5rem;";r.innerHTML=`<select name="platform[]"><option>WhatsApp</option><option>Discord</option><option>X</option><option>Threads</option><option>Instagram</option><option>Pinterest</option><option>LinkedIn</option></select><select name="action[]"><option>Delete</option><option>Transfer</option><option>Archive</option></select><input name="filter[]" placeholder="Filter">`;d.appendChild(r);}</script>""" + JS)
+<script>
+function addRow(){
+    const d=document.getElementById('accounts'),r=document.createElement('div');
+    r.style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;margin-top:0.5rem;";
+    r.innerHTML=`<select name="platform[]"><option>WhatsApp</option><option>Discord</option><option>X (Twitter)</option><option>Threads</option><option>Instagram</option><option>Pinterest</option><option>LinkedIn</option></select><select name="action[]"><option>Permanently Delete Account & Wipe Data</option><option>Transfer Ownership & Full Access to Contact</option><option>Memorialize Profile & Lock Data</option><option>Export Archive to Encrypted Vault</option><option>Do Nothing (Retain as Is)</option></select><input name="filter[]" placeholder="Specific Filter (e.g., Family Album)">`;
+    d.appendChild(r);
+}
+</script>""" + JS)
 
 @app.route('/run_check')
 @login_required
